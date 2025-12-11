@@ -1,6 +1,16 @@
 <h1>Edit kitten</h1>
 
-<%= render "form", kitten: @kitten%>
+<% if @kitten.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@kitten.errors.count, "error") %> prohibited this kitten from being saved:</h2>
 
- <%= link_to "Destroy",kitten_path(@kitten),
-                data: { turbo_method: :delete, turbo_confirm: "Are you sure?"} %>
+      <ul>
+      <% @kitten.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+      </ul>
+    </div>
+<% end %>
+
+
+<%= render "form", kitten: @kitten%>

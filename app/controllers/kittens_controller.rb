@@ -22,7 +22,15 @@ class KittensController < ApplicationController
 
   def edit
     @kitten = Kitten.find(params[:id])
-    redirect_to @kitten, notice: "Your cat has digievolved successfully"
+  end
+
+  def update
+    @kitten = Kitten.find(params[:id])
+    if @kitten.update(kitten_params)
+      redirect_to @kitten, notice: "Your cat has digievolved successfully"
+    else
+      render :new, status: :unprocessable_entity
+    end
   end
 
   def destroy

@@ -1,16 +1,16 @@
-<% if @user.errors.any? %>
+<h1>New kitten</h1>
+
+<% if @kitten.errors.any? %>
     <div id="error_explanation">
-      <h2><%= pluralize(@user.errors.count, "error") %> prohibited this user from being saved:</h2>
+      <h2><%= pluralize(@kitten.errors.count, "error") %> prohibited this kitten from being saved:</h2>
 
       <ul>
-      <% @user.errors.full_messages.each do |msg| %>
+      <% @kitten.errors.full_messages.each do |msg| %>
         <li><%= msg %></li>
       <% end %>
       </ul>
     </div>
 <% end %>
 
-
-<h1>New kitten</h1>
 
 <%= render "form", kitten: @kitten%>
