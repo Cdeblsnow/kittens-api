@@ -11,10 +11,8 @@
 
 <ul>
     <li> <%= link_to "Edit",edit_kitten_path(@kitten) %> </li>
-    <li> <%= link_to "Destroy",edit_kitten_path(@kitten, data: {
-                        turbo_method: :delete,
-                        turbo_confirm: "Are you sure?"
-                        }) %> </li>
+     <%= link_to "Destroy",kitten_path(@kitten),
+                data: { turbo_method: :delete, turbo_confirm: "Are you sure?"} %>
                         
     <li> <%= link_to "Home",root_path %> </li>
 </ul>

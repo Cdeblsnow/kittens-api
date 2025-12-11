@@ -4,7 +4,7 @@ class KittensController < ApplicationController
   end
 
   def show
-    @kittens = Kitten.find(params[:id])
+    @kitten = Kitten.find(params[:id])
   end
 
   def new
@@ -26,7 +26,7 @@ class KittensController < ApplicationController
 
   def destroy
     @kitten = Kitten.find(params[:id])
-    @kittens.destroy!
+    @kitten.destroy!
 
     redirect_to root_path
   end
