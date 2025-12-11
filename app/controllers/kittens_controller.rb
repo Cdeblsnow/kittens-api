@@ -14,7 +14,7 @@ class KittensController < ApplicationController
   def create
     @kitten = Kitten.new(kitten_params)
     if @kitten.save
-      redirect_to @kitten
+      redirect_to @kitten, notice: "Your cat has been added to the dex successfully"
     else
       render :new, status: :unprocessable_entity
     end
@@ -22,13 +22,14 @@ class KittensController < ApplicationController
 
   def edit
     @kitten = Kitten.find(params[:id])
+    redirect_to @kitten, notice: "Your cat has digievolved successfully"
   end
 
   def destroy
     @kitten = Kitten.find(params[:id])
     @kitten.destroy!
 
-    redirect_to root_path
+    redirect_to root_path, alert: "Your cat got Thanos treatment"
   end
 
   private
